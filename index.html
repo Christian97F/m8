@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modul 8 · Ökonomisch und nachhaltig handeln — Prüfungsvorbereitung</title>
+<style>
+:root{
+  --bg:#f4f6f8;--card:#ffffff;--ink:#1c2530;--muted:#5c6b7a;--line:#e1e7ec;
+  --primary:#0f766e;--primary-d:#0b5a54;--primary-l:#e6f3f1;
+  --gold:#b45309;--gold-l:#fdf2e3;--red:#b91c1c;--red-l:#fdeaea;
+  --green:#15803d;--green-l:#e8f5ec;--blue:#1d4ed8;--blue-l:#e8eefc;
+  --shadow:0 1px 2px rgba(16,30,40,.06),0 8px 24px rgba(16,30,40,.06);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:hidden}
+a{color:var(--primary-d)}
+h1,h2,h3,h4{line-height:1.25;margin:.2em 0 .5em;overflow-wrap:break-word}
+p{overflow-wrap:break-word}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+code,.mono{font-family:"SF Mono",ui-monospace,Consolas,monospace;background:#eef2f5;padding:1px 6px;border-radius:6px;font-size:.92em}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:10px;height:54px}
+.brand{font-weight:800;color:var(--primary-d);white-space:nowrap;font-size:15px}
+.brand span{color:var(--gold)}
+.toc{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.toc::-webkit-scrollbar{display:none}
+.toc a{font-size:14px;color:var(--muted);text-decoration:none;padding:9px 12px;border-radius:999px;white-space:nowrap}
+.toc a.active{background:var(--primary);color:#fff}
+@media(hover:hover){.toc a:hover{background:var(--primary-l);color:var(--primary-d)}}
+
+/* Hero */
+.hero{background:radial-gradient(1200px 400px at 80% -10%,#15968c22,transparent),linear-gradient(180deg,#0f766e,#0b5a54);color:#fff;padding:40px 0 36px}
+.hero h1{font-size:clamp(26px,7vw,44px);margin:0 0 10px}
+.hero p{font-size:clamp(15px,4vw,18px);max-width:760px;color:#dff3f0;margin:.2em 0}
+.kicker{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;padding:5px 12px;border-radius:999px;font-size:12.5px;letter-spacing:.3px;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:24px}
+.stat{background:#ffffff15;border:1px solid #ffffff2e;border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:12px;color:#cfeee9}
+
+/* Sections */
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.sec-no{font-size:12.5px;font-weight:700;color:var(--gold);letter-spacing:1px}
+section>.wrap>h2{font-size:clamp(21px,5.5vw,30px);margin-top:2px}
+.lead{color:var(--muted);font-size:clamp(15px,4vw,17px);max-width:820px}
+h3{font-size:clamp(17px,4.5vw,20px)}
+
+/* Cards & panels */
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:880px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 16px;box-shadow:var(--shadow)}
+.card h3{margin-top:0;font-size:17px}
+.card h4{font-size:15px;color:var(--primary-d);margin:14px 0 4px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+.t-ls1{background:var(--primary-l);color:var(--primary-d)}
+.t-ls2{background:var(--blue-l);color:var(--blue)}
+.t-ls3{background:var(--gold-l);color:var(--gold)}
+.t-calc{background:#efe7fb;color:#6b21a8}
+
+.panel{border-radius:14px;padding:14px 16px;margin:16px 0}
+.p-tip{background:var(--green-l);border-left:4px solid var(--green)}
+.p-warn{background:var(--gold-l);border-left:4px solid var(--gold)}
+.p-key{background:var(--primary-l);border-left:4px solid var(--primary)}
+.p-def{background:#eef2f5;border-left:4px solid var(--muted)}
+.panel b.lbl{display:block;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+
+/* Stichpunkte – als klar abgesetzte Zeilen-Karten (gut lesbar auf dem Handy) */
+ul.clean{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+ul.clean li{position:relative;background:#fff;border:1px solid var(--line);border-left:3px solid var(--primary);border-radius:10px;padding:11px 13px 11px 34px;font-size:15.5px;line-height:1.5;box-shadow:0 1px 2px rgba(16,30,40,.04)}
+ul.clean li::before{content:"▸";position:absolute;left:13px;top:11px;color:var(--primary);font-weight:700}
+ul.tick li{border-left-color:var(--green)} ul.tick li::before{content:"✓";color:var(--green)}
+ul.cross li{border-left-color:var(--red)} ul.cross li::before{content:"✕";color:var(--red)}
+/* In farbigen Panels: Zeilen leicht transparent absetzen */
+.panel ul.clean li{background:rgba(255,255,255,.7)}
+
+/* Tabellen – auf schmalen Displays horizontal scrollbar statt gequetscht */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;margin:14px 0;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;margin:0;font-size:14px;background:#fff;border-radius:12px;overflow:hidden}
+.tbl-wrap table{min-width:480px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--primary);color:#fff;font-weight:600;font-size:12.5px}
+tr:nth-child(even) td{background:#f8fafb}
+
+/* calc box – Zeilenumbrüche & Ausrichtung erhalten, auf dem Handy umbrechen */
+.calc{background:#0d1b2a;color:#e6edf3;border-radius:14px;padding:14px 15px;margin:14px 0;font-family:"SF Mono",ui-monospace,Consolas,monospace;font-size:13px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto}
+.calc .step{color:#7ee2d3}
+.calc .res{color:#ffd27a;font-weight:700}
+.calc hr{border:none;border-top:1px dashed #38506b;margin:8px 0}
+
+.def-grid{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px}
+.def-grid dt{font-weight:700;color:var(--primary-d)}
+.def-grid dd{margin:0;color:var(--ink)}
+@media(max-width:620px){.def-grid{grid-template-columns:1fr;gap:2px}.def-grid dt{margin-top:10px}.def-grid dd{margin-bottom:2px}}
+
+.org{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;margin:10px 0}
+.org .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.org .node{background:var(--primary-l);border:1px solid var(--primary);color:var(--primary-d);border-radius:8px;padding:5px 12px;font-weight:600}
+.org .stab{background:var(--gold-l);border-color:var(--gold);color:var(--gold)}
+.org .ln{color:var(--muted)}
+
+.matrix2{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0}
+.matrix2 .cell{border-radius:12px;padding:12px 13px;border:1px solid var(--line);font-size:14px}
+.cell.q{background:var(--gold-l)} .cell.s{background:var(--green-l)} .cell.c{background:var(--blue-l)} .cell.d{background:var(--red-l)}
+.cell b{display:block;margin-bottom:3px}
+
+.checkrow{display:flex;align-items:flex-start;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.checkrow:last-child{border-bottom:none}
+.checkrow .src{flex:0 0 64px;font-size:12px;font-weight:700;color:var(--gold)}
+.checkrow .q{flex:1;font-size:15px}
+.checkrow .where{flex:0 0 200px;font-size:13.5px;color:var(--primary-d)}
+@media(max-width:760px){.checkrow{flex-direction:column;gap:3px;padding:12px 0}.checkrow .where{flex:none}.checkrow .src{color:var(--gold)}}
+
+footer{padding:28px 0 80px;color:var(--muted);font-size:14px}
+.totop{position:fixed;right:16px;bottom:16px;background:var(--primary);color:#fff;border:none;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(16,30,40,.25);opacity:0;pointer-events:none;transition:.2s}
+.totop.show{opacity:1;pointer-events:auto}
+
+mark.term{background:var(--gold-l);border-bottom:1px dashed var(--gold);padding:0 2px;cursor:help;border-radius:3px}
+
+/* Quiz / Selbsttest */
+.quiz-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 18px}
+.bar{flex:1 1 100%;min-width:140px;height:12px;background:#e1e7ec;border-radius:999px;overflow:hidden;order:-1}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--green));transition:width .35s}
+.quiz-ctrl .cnt{font-weight:700;color:var(--primary-d);white-space:nowrap}
+.btn-ghost{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 14px;font-size:13.5px;cursor:pointer;color:var(--ink);min-height:40px}
+@media(hover:hover){.btn-ghost:hover{border-color:var(--primary);color:var(--primary-d)}}
+.qcards{display:grid;gap:14px}
+.qcard{background:#fff;border:1px solid var(--line);border-left:4px solid var(--muted);border-radius:14px;padding:15px 15px;box-shadow:var(--shadow)}
+.qcard.ok{border-left-color:var(--green);background:var(--green-l)}
+.qcard.again{border-left-color:var(--gold);background:var(--gold-l)}
+.qcard .qh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.qcard .qq{font-weight:600;margin:0;font-size:16px;flex:1 1 auto}
+.qcard .ans{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:15px;color:var(--ink);line-height:1.55}
+.qcard.show .ans{display:block}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.qbtns button{flex:1 1 auto;min-width:110px;min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.qbtns .reveal{background:var(--primary);color:#fff;border-color:var(--primary);flex-basis:100%}
+@media(min-width:520px){.qbtns .reveal{flex-basis:auto}}
+.qbtns .good{color:var(--green);border-color:#bfe6cc}
+.qbtns .bad{color:var(--gold);border-color:#f0dcb6}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brand">Modul 8 · <span>Lernhilfe</span></div>
+    <nav class="toc" id="toc">
+      <a href="#start">Start</a>
+      <a href="#fuehrung">Führung</a>
+      <a href="#analyse">Analyse</a>
+      <a href="#rechtsformen">Rechtsformen</a>
+      <a href="#strategien">Strategien</a>
+      <a href="#organisation">Organisation</a>
+      <a href="#marketing">Marketing</a>
+      <a href="#finanzen">Finanzen</a>
+      <a href="#supply">Supply</a>
+      <a href="#kosten">Kalkulation</a>
+      <a href="#management">Management</a>
+      <a href="#businessplan">Businessplan</a>
+      <a href="#rechnen">Rechen-Werkstatt</a>
+      <a href="#formeln">Formeln</a>
+      <a href="#check">Prüfungs-Check</a>
+      <a href="#glossar">Glossar</a>
+      <a href="#quiz">Selbsttest</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="kicker">DAA-Technikum · Modulprüfung · 90 Minuten · ~100 Punkte</span>
+    <h1>Ökonomisch und nachhaltig handeln</h1>
+    <p>Eine komplette Prüfungsvorbereitung für Modul 8 — aufgebaut entlang der vier Prüfungs­schritte. Jeder Fachbegriff wird erklärt, jede Rechenart vorgerechnet, am Ende kannst du dich im <b>Selbsttest</b> abfragen. Plus ein Check, ob sich damit wirklich <b>alle</b> Prüfungsaufgaben lösen lassen.</p>
+    <div class="stats">
+      <div class="stat"><b>4</b><span>Aufgaben­blöcke (vollständige Handlung)</span></div>
+      <div class="stat"><b>3</b><span>Lernskripte abgedeckt</span></div>
+      <div class="stat"><b>5</b><span>Rechen­typen geübt</span></div>
+      <div class="stat"><b>1</b><span>Kurzreferenz als Hilfsmittel</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= START ================= -->
+<section id="start">
+ <div class="wrap">
+  <div class="sec-no">00 — ORIENTIERUNG</div>
+  <h2>Wie die Prüfung tickt</h2>
+  <p class="lead">Modul 8 ist Betriebswirtschaft für Techniker: Wie gründet, führt, rechnet und plant ein Unternehmen — wirtschaftlich <em>und</em> nachhaltig. Die Klausur folgt immer demselben Muster, der <b>vollständigen Handlung</b>. Wer dieses Muster kennt, weiß, was wo gefragt wird.</p>
+
+  <div class="grid g4">
+    <div class="card"><h3>1 · Informieren &amp; Analysieren</h3><p>Infos sammeln, Ausgangslage prüfen: Rechtsformen, Umfeld (PESTEL), Strategiewerkzeuge, Organisation, Businessplan-Nutzen.</p></div>
+    <div class="card"><h3>2 · Planen &amp; Entscheiden</h3><p>Personalbedarf, Aufbauorganisation, Make-or-Buy, Strategie wählen, Nachhaltigkeit, Wirtschaftlichkeit (ROI).</p></div>
+    <div class="card"><h3>3 · Durchführen</h3><p>Das Rechen-Teil: kritische Menge, Finanzierung (Skonto/Kredit), Zuschlagskalkulation, Amortisation — mit nachvollziehbarem Rechenweg.</p></div>
+    <div class="card"><h3>4 · Kontrollieren, Bewerten, Reflektieren</h3><p>Aussagen beurteilen, Begriffe richtigstellen (z. B. Break-even ≠ kritische Menge), Nachhaltigkeit &amp; Marketing reflektieren.</p></div>
+  </div>
+
+  <div class="panel p-key">
+    <b class="lbl">Goldene Prüfungsregeln</b>
+    <ul class="clean">
+      <li><b>Rechenweg zeigen:</b> Zwischenschritte und Bezeichnungen geben Punkte — nicht nur das Endergebnis.</li>
+      <li><b>Bezug zum Fallunternehmen:</b> Antworten an die Firma der Aufgabe knüpfen (z. B. „Reinigung von Lebensmittelanlagen“). Reiner Theorietext bekommt weniger Punkte.</li>
+      <li><b>Punkte = Umfang:</b> Bei „6 P“ ungefähr 6 Stichpunkte liefern. Steht „4 gefordert“, werden nur die ersten 4 gewertet.</li>
+      <li><b>Hilfsmittel:</b> Die <em>Kurzreferenz „Mathematik II und Modul 8"</em> (Formelsammlung, <a href="#formeln">unten nachgebaut</a>) darfst du mitbringen — auswendig lernen musst du die Formeln also nicht, <b>anwenden</b> aber schon.</li>
+    </ul>
+  </div>
+  <p style="font-size:14px;color:var(--muted)"><span class="tag t-ls1">LS 1</span> Unternehmensführung 1 &nbsp; <span class="tag t-ls2">LS 2</span> Unternehmensführung 2 &nbsp; <span class="tag t-ls3">LS 3</span> Unternehmensführung 3 &nbsp; <span class="tag t-calc">RECHNEN</span> Klausur-Rechenaufgabe</p>
+ </div>
+</section>
+
+<!-- ================= FÜHRUNG ================= -->
+<section id="fuehrung">
+ <div class="wrap">
+  <div class="sec-no">01 — UNTERNEHMENSFÜHRUNG &amp; -ZIELE <span class="tag t-ls1">LS 1</span></div>
+  <h2>Was Führung leistet — und worauf ein Unternehmen zielt</h2>
+  <p class="lead">Bevor man rechnet, muss man die Sprache der Unternehmensführung verstehen. Hier die Grundbausteine.</p>
+
+  <h3>Die vier Aufgaben der Unternehmensführung</h3>
+  <div class="grid g2">
+    <div class="card"><h4>Strategische Führung</h4>Blick in die <b>Zukunft</b>: Produkte/Portfolio planen, Markt beobachten, Visionen, Ziele setzen. Unterscheidet kurz-, mittel- und langfristig.</div>
+    <div class="card"><h4>Operative Führung</h4>Das <b>Hier &amp; Jetzt</b>: Umsetzung im Alltag — Produktionsablauf, Aufgaben verteilen (delegieren), Material bereitstellen, Mitarbeiter betreuen.</div>
+    <div class="card"><h4>Controlling (Steuerung)</h4>Das „dritte Standbein": prüft mit <b>Zahlen</b>, ob Ziele erreicht werden. Braucht messbare Ziele &amp; saubere Daten. Deutet <mark class="term" data-d="Key Performance Indicator – Kennzahl zur Leistungsmessung (Umsatz, Kosten, Marktanteil …)">KPIs</mark>.</div>
+    <div class="card"><h4>Soziale &amp; moderne Führung</h4>Mitarbeiterführung, Motivation, Transparenz; modern: <b>agil</b>, Umweltschutz, Gesundheit, soziale Verantwortung.</div>
+  </div>
+
+  <div class="panel p-def">
+    <b class="lbl">Unternehmerisches Denken &amp; Handeln</b>
+    Am Unternehmen arbeiten (nicht nur <em>im</em> Unternehmen): Kunden &amp; Markt kennen, Unternehmensinteressen vertreten, Trends erkennen, Stärken/Schwächen analysieren. Vier Ebenen: <b>geistig</b> (Werte/Vision) → <b>strategisch</b> (Ziele/Mittel) → <b>operativ</b> (Durchführung) → <b>finanziell</b> (Umsatz/Gewinn sichern).
+  </div>
+
+  <h3>Ressourcen wertschöpfend einsetzen</h3>
+  <div class="grid g2">
+    <div class="card"><h4>Wertschöpfungskette nach Porter</h4>Alle Tätigkeiten, durch die ein Produkt entsteht. <b>Primäraktivitäten</b>: Eingangslogistik → Operationen → Marketing &amp; Vertrieb → Ausgangslogistik → Kundendienst. <b>Sekundäraktivitäten</b> (unterstützend): Beschaffung, Technologie, Personal, Infrastruktur. Ziel: Schwächen/Stärken finden → Wettbewerbsvorteile.</div>
+    <div class="card"><h4>Kreislaufwirtschaft &amp; Cradle to Cradle <span class="tag t-ls1">Prüfung!</span></h4>Vorbild biologischer Kreislauf — <b>kein Abfall</b>, Wiederverwendung hat Priorität. <b>Cradle to Cradle</b> („von der Wiege zur Wiege", Braungart/McDonough): biologischer &amp; technischer Kreislauf, Rücknahme durch Lieferanten. <b>Kritik:</b> hohe Kosten, nicht auf alle Produkte anwendbar.</div>
+  </div>
+  <div class="panel p-tip"><b class="lbl">Entsorgungs-Priorität</b> Reihenfolge von oben (am besten) nach unten: <b>Vermeidung → Vorbereitung zur Wiederverwertung → Recycling → sonstige Verwertung → Beseitigung</b>. Gesetze: KrWG, AVV, GewAbfV.</div>
+
+  <h3>Unternehmensziele</h3>
+  <div class="grid g3">
+    <div class="card"><h4>Zeitlich</h4>kurz- (1 J.), mittel- (3 J.), langfristig (10 J. = Vision/Mission)</div>
+    <div class="card"><h4>Inhaltlich</h4>ökonomisch (Ertrags-, Markt-, Leistungsziele), sozial, ökologisch</div>
+    <div class="card"><h4>Mess­barkeit</h4>quantitativ (Zahlen) vs. qualitativ (Image, Zufriedenheit → über Skala messbar machen)</div>
+  </div>
+  <div class="panel p-key"><b class="lbl">SMART – so werden Ziele formuliert (Prüfungsklassiker)</b>
+    <b>S</b>pezifisch · <b>M</b>essbar · <b>A</b>ttraktiv (achievable/erreichbar) · <b>R</b>ealistisch (relevant) · <b>T</b>erminiert. <br><em>Beispiel:</em> „Den Bekanntheitsgrad in den nächsten 3 Jahren um 2 % erhöhen.“
+  </div>
+
+  <h4>Zielbeziehungen &amp; Zielkonflikt</h4>
+  <div class="tbl-wrap"><table>
+    <tr><th>Beziehung</th><th>Bedeutung</th><th>Beispiel</th></tr>
+    <tr><td>komplementär</td><td>ergänzen sich (A↑ ⇒ B↑)</td><td>mehr Mitarbeiter ↔ Umsatz erhöhen</td></tr>
+    <tr><td>konkurrierend</td><td>behindern sich (A↑ ⇒ B↓)</td><td>Personalkosten sparen ↔ Arbeitsplätze sichern</td></tr>
+    <tr><td>indifferent</td><td>unabhängig</td><td>Prozess verschlanken ↔ ergonomische Möbel</td></tr>
+    <tr><td>antinom</td><td>schließen sich aus</td><td>höherer Bekanntheitsgrad ↔ Werbebudget kürzen</td></tr>
+  </table></div>
+  <p><b>Zielkonflikt</b> = mehrere widersprüchliche Ziele gleichzeitig. <b>Meist nicht lösbar</b>, sondern nur <em>managen</em>: erkennen → nicht leugnen → analysieren → diskutieren → Regeln festlegen.</p>
+
+  <h3>Unternehmenskultur &amp; Standort</h3>
+  <div class="grid g2">
+    <div class="card"><h4>Kultur-Modelle</h4>
+      <b>Eisbergmodell (Hall/Schein):</b> sichtbare Elemente (Vision, Leitbild, Strategie) über Wasser, unsichtbare (Werte, Normen, Gefühle) darunter — die unsichtbaren <b>steuern</b> die sichtbaren.<br>
+      <b>Zwiebelmodell (Hofstede):</b> Werte (Kern) → Rituale → Helden → Symbole.<br>
+      <b>Kotter/Heskett:</b> Verhaltensnormen (leicht änderbar) vs. geteilte Werte (schwer änderbar).</div>
+    <div class="card"><h4>Standortfaktoren</h4>Geografische Lage, Flächenverfügbarkeit, Steuern/Hebesätze, Arbeitsmarkt, <mark class="term" data-d="positiver Effekt, wenn sich gleichartige Betriebe am selben Ort ansiedeln – erhöht Bekanntheit, zieht Kunden">Agglomerationseffekt</mark>. Bewertung mit der <b>Nutzwertanalyse</b>: Faktoren gewichten (1–10) × bewerten (1–5) → Summe vergleichen.</div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= ANALYSE ================= -->
+<section id="analyse">
+ <div class="wrap">
+  <div class="sec-no">02 — ANALYSE DER AUSGANGSLAGE <span class="tag t-ls1">LS 1</span></div>
+  <h2>Das Umfeld lesen: Mikro, Makro, PESTEL, SWOT, BCG</h2>
+  <p class="lead">Hier sitzt fast immer Prüfungs-Aufgabe 1. Kernfrage: Welche äußeren und inneren Kräfte wirken auf das Unternehmen — und wie positioniert es sich?</p>
+
+  <div class="grid g2">
+    <div class="card"><h4>Mikro-Umwelt</h4>direktes Umfeld — <b>beeinflussbar</b>, aber nicht kontrollierbar: <b>Kunden, Lieferanten, Wettbewerber, Kapitalgeber</b>.</div>
+    <div class="card"><h4>Makro-Umwelt</h4>weites Umfeld — <b>weder kontrollier- noch beeinflussbar</b>. Analyse mit PESTEL.</div>
+  </div>
+
+  <div class="panel p-key"><b class="lbl">PESTEL – die 6 Makro-Faktoren (sehr häufig gefragt, mit Beispiel!)</b>
+    <div class="def-grid">
+      <dt>P — Political</dt><dd>politische Faktoren: Gesetzgebung, Steuerregeln, Subventionen, EU-Binnenmarkt, Stabilität</dd>
+      <dt>E — Economic</dt><dd>wirtschaftlich: Wirtschaftswachstum, Zinsniveau, Arbeitslosigkeit, Kaufkraft, Wechselkurse, Im-/Export</dd>
+      <dt>S — Social</dt><dd>sozio-kulturell: Werte/Normen (z. B. keine Kinderarbeit), Lebensstil, Demografie, Bildung, Religion</dd>
+      <dt>T — Technological</dt><dd>technologisch: Produktinnovationen, Substitutionstechnik (z. B. Wasserstoff), Digitalisierung, Infrastruktur</dd>
+      <dt>E — Environmental</dt><dd>ökologisch-geografisch: Umweltauflagen, Klima, Ressourcen (z. B. seltene Erden), Recycling, Entsorgung</dd>
+      <dt>L — Legal</dt><dd>rechtlich: Wettbewerbs-, Umwelt-, Arbeits-, Steuerrecht, Produkthaftung, Abgasnorm/Zulassung</dd>
+    </div>
+  </div>
+
+  <h3>Wettbewerbs- &amp; Konkurrenzanalyse</h3>
+  <p>Ziel: schärfste Konkurrenten erkennen und ihr Vorgehen vorhersehen. Stärken/Schwächen aus <b>drei Perspektiven</b> betrachten: <b>Unternehmenssicht, Konkurrentensicht, Kundensicht</b>. <mark class="term" data-d="Vergleich mit dem Besten: Prozesse/Faktoren des Konkurrenten übernehmen, die sich lohnen">Benchmarking</mark> hilft, gute Praktiken zu übernehmen.</p>
+
+  <h3>SWOT-Analyse <span class="tag t-ls1">Prüfung!</span></h3>
+  <div class="matrix2">
+    <div class="cell s"><b>Stärken (intern)</b>Strengths — z. B. gute Auftragslage, kein teurer Geschäftsraum</div>
+    <div class="cell c"><b>Schwächen (intern)</b>Weaknesses — z. B. Termine, Fachkräfte finden</div>
+    <div class="cell q"><b>Chancen (extern)</b>Opportunities — z. B. Digitalisierung als Zukunftstrend</div>
+    <div class="cell d"><b>Risiken (extern)</b>Threats — z. B. Preiskampf, schnelle Technikentwicklung</div>
+  </div>
+  <p><b>Strategien:</b> Stärke+Chance = „Ausbauen“ · Schwäche+Chance = „Aufholen“ · Stärke+Risiko = „Absichern“ · Schwäche+Risiko = „Meiden“. Wichtig: mit <b>Zahlen &amp; Fakten</b> arbeiten, nicht mit Bauchgefühl.</p>
+
+  <h3>BCG-Matrix (Portfolio) <span class="tag t-ls1">Prüfung!</span></h3>
+  <p>Achsen: <b>relativer Marktanteil</b> (waagerecht, 0–2; Trennlinie 1) × <b>Marktwachstum</b> (senkrecht, 0–10 %; Trennlinie 5 %).</p>
+  <div class="matrix2">
+    <div class="cell q"><b>Question Mark</b>hohes Wachstum, kleiner Anteil → <em>neue</em> Produkte. Strategie: Offensive (Marketing/Vertrieb) <b>oder</b> Rückzug.</div>
+    <div class="cell s"><b>Star</b>hohes Wachstum, hoher Anteil → ertragreich. Strategie: Position <b>halten</b>, investieren.</div>
+    <div class="cell d"><b>Poor Dog</b>niedriges Wachstum, kleiner Anteil → Auslaufprodukt. Strategie: <b>Desinvestition</b>/Einsparen.</div>
+    <div class="cell c"><b>Cash Cow</b>niedriges Wachstum, hoher Anteil → „Melken". Strategie: <b>Abschöpfen</b>, keine Investitionen.</div>
+  </div>
+  <p style="font-size:14px;color:var(--muted)">Rechen-Formeln zur Einordnung → <a href="#rechnen">Rechen-Werkstatt</a>.</p>
+ </div>
+</section>
+
+<!-- ================= RECHTSFORMEN ================= -->
+<section id="rechtsformen">
+ <div class="wrap">
+  <div class="sec-no">03 — UNTERNEHMENSRECHTSFORMEN <span class="tag t-ls1">LS 1</span></div>
+  <h2>Wer haftet wie? Personen- vs. Kapitalgesellschaft</h2>
+  <p class="lead">Klassische Aufgabe: Rechtsformen nennen, Vor-/Nachteile geben, oder dem Typ zuordnen. Hier die Übersicht zum Auswendig-Können.</p>
+
+  <div class="tbl-wrap"><table>
+    <tr><th>Rechtsform</th><th>Typ</th><th>Kapital / Haftung</th><th>Kurz-Merkmal</th></tr>
+    <tr><td>Einzelunternehmen (e.K.)</td><td>—</td><td>kein Mindestkapital · volle Haftung (auch privat)</td><td>1 Person, alle Entscheidungen allein</td></tr>
+    <tr><td>GbR (BGB-Gesellschaft)</td><td>Personen</td><td>kein Mindestkapital · gesamtschuldnerisch, auch privat</td><td>≥2 Personen, mündl./schriftl. Vertrag, einfache Buchführung</td></tr>
+    <tr><td>OHG</td><td>Personen</td><td>kein Startkapital · alle voll, gesamtschuldnerisch</td><td>Handelsgewerbe, jeder ist Geschäftsführer (HGB)</td></tr>
+    <tr><td>KG</td><td>Personen</td><td>Komplementär: voll · Kommanditist: nur Einlage</td><td>≥1 Komplementär (führt) + ≥1 Kommanditist (haftet beschränkt, führt nicht)</td></tr>
+    <tr><td>Stille Gesellschaft</td><td>Personen</td><td>Einlage, am Gewinn beteiligt</td><td>nicht im Handelsregister, nur Kontrollrechte</td></tr>
+    <tr><td>Partnergesellschaft (PartG)</td><td>Personen</td><td>kein Startkapital · i. d. R. privat</td><td>freie Berufe (Ärzte, Anwälte …), seit 1995</td></tr>
+    <tr><td>GmbH</td><td>Kapital</td><td>≥ 25.000 € Stammkapital · nur Gesellschaftsvermögen</td><td>1 Person reicht, Geschäftsführer, notariell, doppelte Buchführung</td></tr>
+    <tr><td>UG (haftungsbeschränkt)</td><td>Kapital</td><td>ab 1 € · beschränkt</td><td>„Mini-GmbH“, muss Rücklagen bilden → bei 25.000 € wird sie GmbH</td></tr>
+    <tr><td>AG</td><td>Kapital</td><td>≥ 50.000 € Grundkapital in Aktien</td><td>Vorstand, Aufsichtsrat, Hauptversammlung; eher große Unternehmen</td></tr>
+    <tr><td>KGaA</td><td>Kapital</td><td>≥ 50.000 € · Mix KG + AG</td><td>persönlich haftende Gesellschafter statt Vorstand; Anteile in Aktien</td></tr>
+    <tr><td>GmbH &amp; Co. KG</td><td>Mischform</td><td>Komplementär ist eine GmbH (statt Person)</td><td>verbindet Haftungsschutz mit KG-Struktur</td></tr>
+  </table></div>
+
+  <div class="panel p-warn"><b class="lbl">Haftungsarten (Begriffe richtig nutzen!)</b>
+    <b>unbeschränkt</b> = mit gesamtem Vermögen inkl. privat · <b>unmittelbar</b> = Gläubiger kann sich direkt an jeden Beteiligten wenden · <b>solidarisch (gesamtschuldnerisch)</b> = jeder haftet für alles, unabhängig vom eigenen Anteil.</div>
+
+  <div class="panel p-key"><b class="lbl">Wahl-Kriterien</b> Zahl der Eigentümer · Haftung · Startkapital · Steuern · Anmeldeaufwand · Firmenname · Transparenz/Veröffentlichung · Investoreneignung · Gemeinnützigkeit. — <b>3 Organe der AG:</b> Vorstand (leitet, max. 5 J.), Aufsichtsrat (überwacht, max. 4 J.), Hauptversammlung (Aktionäre, entscheidet Grundlegendes).</div>
+ </div>
+</section>
+
+<!-- ================= STRATEGIEN ================= -->
+<section id="strategien">
+ <div class="wrap">
+  <div class="sec-no">04 — UNTERNEHMENSSTRATEGIEN <span class="tag t-ls1">LS 1</span></div>
+  <h2>Porter, GAP-Analyse, Produktlebenszyklus</h2>
+  <p class="lead">Strategie beantwortet das „Wie erreichen wir die Ziele?“. Drei Werkzeuge sind prüfungsrelevant.</p>
+
+  <h3>Wettbewerbsstrategien nach Porter <span class="tag t-ls1">sehr häufig!</span></h3>
+  <p>Ziel: Wettbewerbsvorteil. Mittel: strategisches Marketing. Drei Grundpositionen in einer Matrix (Strategischer Vorteil × Zielmarkt):</p>
+  <div class="grid g3">
+    <div class="card"><h4>Differenzierung</h4>= Qualitätsführerschaft. Besser/spezieller als die Konkurrenz, Produkt einzigartig (<mark class="term" data-d="Unique Selling Proposition – Alleinstellungsmerkmal">USP</mark>), darf mehr kosten. Gesamtmarkt.</div>
+    <div class="card"><h4>Kostenführerschaft</h4>= niedrigster Preis durch effiziente, schlanke Produktion &amp; günstigen Einkauf. Geringe Marge, hohe Menge (z. B. Aldi, Ryanair). Gesamtmarkt.</div>
+    <div class="card"><h4>Nischenstrategie</h4>= Fokus auf ein Teil-/Spezialsegment, das die Konkurrenz nicht bedient. Risiko: Nachahmung durch große Konkurrenten.</div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card"><h4>GAP-Analyse (Lückenanalyse)</h4>Vergleicht <b>Zielzahlen</b> mit der <b>voraussichtlichen Entwicklung</b>. <b>Operative Lücke</b> = was durch kurzfristige Maßnahmen (Marketing, Einkauf) erreichbar ist. <b>Strategische Lücke</b> = was nur durch neue Strategien (neue Produkte, Märkte, Technologien) zu schließen ist.</div>
+    <div class="card"><h4>Produktlebenszyklus</h4>5 Phasen: <b>Einführung</b> (Verlust, viel Marketing) → <b>Wachstum</b> (Verkauf ↑, Break-even) → <b>Reife</b> (max. Umsatz) → <b>Sättigung</b> → <b>Degeneration/Rückgang</b>. Strategie: Reifephase verlängern (Preis, Qualität, Marketing). Achtung: nicht mit Produktlebens<em>zeit</em> verwechseln.</div>
+  </div>
+  <div class="panel p-tip"><b class="lbl">Arbeit 4.0</b> Moderne Strategie-Themen: flexible Raumkonzepte (kein fester Arbeitsplatz), neue Arbeitszeiten (Work-Life-Balance, Gleitzeit), kooperativer Führungsstil, agile Methoden (Scrum), IT-Sicherheit/Datenschutz, Mitarbeiterförderung, Fachkräftemangel.</div>
+ </div>
+</section>
+
+<!-- ================= ORGANISATION ================= -->
+<section id="organisation">
+ <div class="wrap">
+  <div class="sec-no">05 — ORGANISATION &amp; PERSONAL <span class="tag t-ls2">LS 2</span></div>
+  <h2>Aufbauorganisation &amp; Personalbedarf</h2>
+  <p class="lead">Prüfung verlangt oft: 3 Organisationsformen mit Merkmalen nennen — oder ein Organigramm zeichnen und den Typ benennen. Außerdem: Personalbedarf planen.</p>
+
+  <div class="panel p-def"><b class="lbl">Grundbegriffe</b>
+    <b>Aufbauorganisation</b> = das Gerüst (Stellen, Abteilungen, Hierarchie) — beantwortet <em>WAS</em> &amp; <em>WER</em>. <b>Ablauforganisation</b> = die Prozesse darin — beantwortet <em>WIE</em>. <b>Stelle</b> = kleinste Einheit (eine Person). <b>Instanz</b> = Stelle mit Weisungsbefugnis. <b>Stab/Stabsstelle</b> = beratende Stelle <em>ohne</em> Weisungsbefugnis (z. B. Controlling, Assistenz, Qualitätsmanagement).</div>
+
+  <h3>Formen nach hierarchischer Ordnung</h3>
+  <div class="grid g3">
+    <div class="card"><h4>Einlinienorganisation</h4>strikt vertikal; jeder hat <b>genau einen</b> Vorgesetzten. + klar/einfach, − lange Wege.
+      <div class="org"><div class="row"><div class="node">Leitung</div></div><div class="ln">│</div><div class="row"><div class="node">A</div><div class="node">B</div></div></div></div>
+    <div class="card"><h4>Stablinienorganisation</h4>Einlinie + <b>Stäbe</b> (beraten, entscheiden nicht). Erkennungszeichen im Organigramm: seitlich angedockte Stelle.
+      <div class="org"><div class="row"><div class="node">Leitung</div><div class="node stab">Stab</div></div><div class="ln">│</div><div class="row"><div class="node">A</div><div class="node">B</div></div></div></div>
+    <div class="card"><h4>Mehrlinien (Funktionsmeister, Taylor)</h4>jeder Mitarbeiter hat <b>mehrere</b> Fach-Vorgesetzte. + Spezialwissen, − unübersichtlich, Konfliktgefahr.</div>
+  </div>
+
+  <h3>Formen nach Art der Arbeitsteilung</h3>
+  <div class="grid g2">
+    <div class="card"><h4>Funktional (verrichtungsorientiert)</h4>Stellen mit gleichartiger Tätigkeit gebündelt (Einkauf, Produktion, Vertrieb …). + hohe Spezialisierung, − Transport-/Zeitverluste.</div>
+    <div class="card"><h4>Divisional (objektorientiert)</h4>gegliedert nach Objekten: Produkte, Kundengruppen, Regionen. Sonderfall <b>Spartenorganisation</b> (Objektgliederung direkt unter der Leitung) → Weiterentwicklung <b>Strategische Geschäftseinheiten (SGE)</b> mit Center-Konzepten (Profit/Investment/Cost/Revenue Center).</div>
+    <div class="card"><h4>Matrixorganisation</h4>zwei überlappende Leitungen (z. B. Funktion × Produkt). Sonderfall <b>Projektorganisation</b>. + flexibel, − Kompetenzkonflikte.</div>
+    <div class="card"><h4>Im Organigramm erkennen</h4>Eine seitlich angehängte beratende Kästchen-Stelle (z. B. Qualitätsmanagement an der Geschäftsleitung) ⇒ <b>Stablinienorganisation</b>. Das ist ein häufiges Prüfungsergebnis.</div>
+  </div>
+
+  <h3>Personalbedarfsplanung <span class="tag t-ls2">Prüfung!</span></h3>
+  <div class="panel p-key"><b class="lbl">Die 5 W-Fragen</b> <b>Wer</b> (Qualifikation) · <b>Wie viele</b> (Menge) · <b>Was</b> (Tätigkeit) · <b>Wo</b> (Arbeitsplatz) · <b>Wann</b> (Zeitpunkt).</div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Horizont</th><th>Zeitraum</th><th>berücksichtigt</th></tr>
+    <tr><td>langfristig</td><td>&gt; 1 Jahr</td><td>Unternehmensentwicklung, Expansion/Schrumpfung, Technologie/Automatisierung</td></tr>
+    <tr><td>mittelfristig</td><td>~ 1 Jahr</td><td>geplante Produktions-/Absatzmengen, Kündigungen &amp; Neueinstellungen</td></tr>
+    <tr><td>kurzfristig</td><td>Tage/Wochen</td><td>unerwartete Ausfälle (Krankheit, Unfall, Fehlen)</td></tr>
+  </table></div>
+  <p><b>Quantitativ</b> = rein mengenmäßig (wie viele?). <b>Qualitativ</b> = „Passung“ zwischen Anforderungsprofil der Stelle und Fähigkeitsprofil der Person. Rechenformel → <a href="#rechnen">Rechen-Werkstatt</a>. <mark class="term" data-d="Personalwechsel-Rate = Kündigungen ÷ Beschäftigte × 100">Fluktuationsrate</mark> signalisiert Unzufriedenheit.</p>
+ </div>
+</section>
+
+<!-- ================= MARKETING ================= -->
+<section id="marketing">
+ <div class="wrap">
+  <div class="sec-no">06 — MARKETING <span class="tag t-ls2">LS 2</span></div>
+  <h2>Der Marketing-Mix: die 4 P</h2>
+  <p class="lead">Marketing ist mehr als Werbung! Genau das ist eine beliebte Reflexions-Aufgabe (z. B. „Marketing wird überbewertet" — Stellung nehmen).</p>
+
+  <div class="grid g4">
+    <div class="card"><h4>Product (Produktpolitik)</h4>Was wird angeboten? Sortiment, Qualität, Design, Innovation, Service (Pre-/After-Sales).</div>
+    <div class="card"><h4>Price (Kontrahierungspolitik)</h4>Preis-, Rabatt- &amp; Konditionenpolitik (Liefer-/Zahlungsbedingungen, Skonto).</div>
+    <div class="card"><h4>Place (Distributionspolitik)</h4>Absatzwege &amp; -mittler, Vertriebssysteme, Logistik.</div>
+    <div class="card"><h4>Promotion (Kommunikationspolitik)</h4>Werbung, Verkaufsförderung, PR/Öffentlichkeitsarbeit, persönlicher Verkauf, Online-Marketing.</div>
+  </div>
+  <div class="panel p-warn"><b class="lbl">Prüfungs-Pointe: „Marketing = nur Werbung"?</b>
+    Falsch. Werbung (Kommunikationspolitik) ist nur <em>ein</em> P und ihr Erfolg schwer messbar — deshalb klingt „bringt nichts" zunächst nachvollziehbar. Aber Marketing umfasst auch <b>Produkt-, Preis- und Distributionspolitik</b> sowie die Marketingstrategie; Investitionen dort sind zwingend. Ohne Marktinformationen „fischt man im Dunkeln". → <b>Entscheidung: für Marketing.</b></div>
+  <div class="panel p-def"><b class="lbl">Marktforschung vs. Markterkundung</b> Marktforschung = <b>systematisch</b> (fester Forschungsansatz). Markterkundung = unsystematische Recherche (z. B. mal schauen, was andere anbieten). Marketing-Mix = der abgestimmte, gemeinsame Einsatz aller Instrumente.</div>
+ </div>
+</section>
+
+<!-- ================= FINANZEN ================= -->
+<section id="finanzen">
+ <div class="wrap">
+  <div class="sec-no">07 — INVESTITION &amp; FINANZIERUNG <span class="tag t-ls2">LS 2</span></div>
+  <h2>Geld beschaffen, Kennzahlen lesen, Investitionen rechnen</h2>
+  <p class="lead">Hier kommen die Kennzahlen aus der Kurzreferenz und die ersten Rechenarten. Konzepte zuerst, das Rechnen in der <a href="#rechnen">Rechen-Werkstatt</a>.</p>
+
+  <h3>Finanzplanung &amp; Kapitalbedarf</h3>
+  <p><b>Kapitalbedarf</b> = Investitionskapitalbedarf + laufender Kapitalbedarf. <b>Laufender Kapitalbedarf</b> = ⌀ Ausgaben pro Tag × Vorleistungsdauer (Tage). Der <b>Liquiditätsplan</b> stellt monatlich verfügbare Mittel den Ausgaben gegenüber → Überschuss/Fehlbetrag.</p>
+
+  <h3>Kennzahlen — was sie aussagen</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Kennzahl</th><th>Aussage</th><th>Richtwert</th></tr>
+    <tr><td>Liquidität I / II / III</td><td>kann das Unternehmen kurzfristige Schulden zahlen?</td><td>II ≥ 100 %, III ≥ 200 %</td></tr>
+    <tr><td>Eigenkapitalquote</td><td>finanzielle Unabhängigkeit (EK ÷ Gesamtkapital)</td><td>mind. ~30 %</td></tr>
+    <tr><td>Verschuldungskoeffizient</td><td>Fremd- ÷ Eigenkapital</td><td>oft 1:1 empfohlen</td></tr>
+    <tr><td>Deckungsgrad I / II</td><td>„Goldene Bilanzregel": langfristiges Vermögen langfristig finanziert?</td><td>DG II ≥ 100 %</td></tr>
+    <tr><td>Rentabilitäten (EK/GK/Umsatz)</td><td>hat sich der Kapitaleinsatz gelohnt?</td><td>—</td></tr>
+    <tr><td>ROI (Return on Investment)</td><td>Verzinsung des eingesetzten Kapitals</td><td>Faustregel ~10 %</td></tr>
+  </table></div>
+  <div class="panel p-tip"><b class="lbl">Goldene Bilanzregel</b> Langfristiges Vermögen muss langfristig finanziert werden — sonst kann eine Kreditrückforderung dem Unternehmen „den Boden unter den Füßen wegziehen“.</div>
+
+  <h3>Finanzierungsarten</h3>
+  <div class="grid g2">
+    <div class="card"><h4>Innenfinanzierung</h4>aus eigener Kraft: einbehaltene Gewinne (Selbstfinanzierung/Thesaurierung), Abschreibungen, Rücklagen.</div>
+    <div class="card"><h4>Außenfinanzierung</h4>von außen: Eigenkapital (Einlagen/Beteiligung) oder Fremdkapital (Darlehen, Lieferantenkredit). <b>Raten-</b> vs. <b>Annuitätendarlehen</b>.</div>
+  </div>
+  <div class="panel p-warn"><b class="lbl">Lieferantenkredit &amp; Skonto — der teuerste Kredit</b>
+    Skonto („30 Tage netto oder 10 Tage −2 %") ist faktisch eine Belohnung fürs schnelle Zahlen. <b>Skonto immer ziehen</b> — der Verzicht entspricht einem extrem hohen effektiven Jahreszins. Klausur-Klassiker: Lohnt sich ein Kredit, nur um Skonto zu nutzen? → Rechen-Werkstatt.</div>
+
+  <h3>Investitionsrechnung (statisch)</h3>
+  <div class="grid g3">
+    <div class="card"><h4>Kostenvergleich</h4>welche Anlage/Variante ist günstiger? → <b>kritische Menge</b>.</div>
+    <div class="card"><h4>Gewinnvergleich</h4>bezieht zusätzlich die Erlöse mit ein.</div>
+    <div class="card"><h4>Amortisation</h4>nach wie vielen Jahren ist das Kapital zurückgeflossen? (Pay-back)</div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= SUPPLY ================= -->
+<section id="supply">
+ <div class="wrap">
+  <div class="sec-no">08 — SUPPLY-MANAGEMENT <span class="tag t-ls3">LS 3</span></div>
+  <h2>Beschaffung, Make-or-Buy, ABC-Analyse, nachhaltige Lieferkette</h2>
+  <p class="lead">„Im Einkauf liegt der Gewinn." Supply-Management versorgt die Produktion — Einkauf, Lager, Bereitstellung.</p>
+
+  <h3>Make or Buy — selbst machen oder zukaufen? <span class="tag t-ls3">Prüfung!</span></h3>
+  <p>Zwei Seiten: <b>rechnerisch</b> (Kostenvergleich → kritische Menge, siehe <a href="#rechnen">unten</a>) und <b>nicht-ökonomische Kriterien</b> (für die Entscheidung mit Begründung):</p>
+  <ul class="clean">
+    <li><b>Qualität</b> — Kunden müssen zufrieden sein, sonst weg.</li>
+    <li><b>Termintreue / Versorgungssicherheit</b> — Stillstand ist teuer, Lieferung muss planbar sein.</li>
+    <li><b>Service &amp; Anpassbarkeit</b> — bei Eigenfertigung schneller anpassbar.</li>
+    <li><b>Know-how</b> — bleibt bei Eigenfertigung im Haus.</li>
+    <li><b>Reputation</b> — eigene Leistung wirkt oft hochwertiger.</li>
+  </ul>
+
+  <div class="grid g2">
+    <div class="card"><h4>ABC-Analyse</h4>Materialien nach Wertanteil sortieren: <b>A</b> = wenige Positionen, hoher Wertanteil (genau steuern) · <b>B</b> = mittel · <b>C</b> = viele Positionen, geringer Wert (vereinfacht beschaffen). Schritte: Jahresverbrauchswert (Menge × Preis) → absteigend sortieren → Anteile kumulieren → Gruppen bilden. Ergänzung: <b>XYZ-Analyse</b> (Vorhersagegenauigkeit des Bedarfs).</div>
+    <div class="card"><h4>Nachhaltiges Supply-Management <span class="tag t-ls3">Prüfung!</span></h4>
+      <ul class="clean">
+        <li>gute Lieferantenbeziehungen (Rahmenverträge)</li>
+        <li>ökologisch wenig belastende Materialien wählen</li>
+        <li>kurze Transportwege</li>
+        <li>wiederverwendbare Transportbehälter</li>
+        <li>Arbeitsschutz (wenig Kontakt zu Gefahrstoffen)</li>
+        <li>Lieferanten auf Nachhaltigkeitsgrundsätze verpflichten</li>
+      </ul></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= KOSTEN / KALKULATION ================= -->
+<section id="kosten">
+ <div class="wrap">
+  <div class="sec-no">09 — KOSTENRECHNUNG &amp; KALKULATION <span class="tag t-ls3">LS 3</span></div>
+  <h2>Vom BAB zum Angebotspreis</h2>
+  <p class="lead">Wer seine Kosten nicht kennt, kennt seinen Preis nicht. Hier die Begriffe; die volle Zuschlagskalkulation steht in der <a href="#rechnen">Rechen-Werkstatt</a>.</p>
+
+  <div class="grid g3">
+    <div class="card"><h4>Kostenarten</h4><b>Einzelkosten</b> direkt zurechenbar (Material, Fertigungslohn). <b>Gemeinkosten</b> nicht direkt zurechenbar (Miete, Verwaltung) → über Zuschläge verteilt. <b>kalkulatorische Kosten</b> (z. B. kalk. Zinsen, kalk. Abschreibung).</div>
+    <div class="card"><h4>Fix vs. variabel</h4><b>Fixkosten (Kf)</b> mengenunabhängig (Miete, Abschreibung). <b>Variable Kosten (kv)</b> je Stück, steigen mit der Menge (Material, Akkordlohn).</div>
+    <div class="card"><h4>Drei Stufen</h4><b>Kostenarten-</b> (welche Kosten?) → <b>Kostenstellen-</b> (wo? → BAB) → <b>Kostenträgerrechnung</b> (wofür? → Kalkulation).</div>
+  </div>
+
+  <div class="panel p-def"><b class="lbl">BAB (Betriebsabrechnungsbogen)</b>
+    verteilt die Gemeinkosten auf Kostenstellen und liefert die <b>Gemeinkosten-Zuschlagssätze</b> (z. B. Verwaltungs-GK ÷ Herstellkosten × 100). Diese Sätze fließen dann in die Zuschlagskalkulation.</div>
+
+  <div class="grid g2">
+    <div class="card"><h4>Kalkulationsverfahren</h4><b>Zuschlagskalkulation</b> (Standard bei Einzel-/Serienfertigung; mehrstufig/differenziert) · <b>Divisionskalkulation</b> (Gesamtkosten ÷ Menge, nur 1 Produkt) · <b>Äquivalenzziffernkalkulation</b> (ähnliche Produkte, gewichtet).</div>
+    <div class="card"><h4>Deckungsbeitrag</h4>= Erlös − variable Kosten. Was nach Abzug der variablen Kosten übrig bleibt, „deckt“ die Fixkosten. Grundlage für Eigenfertigung-vs.-Fremdbezug auf kurze Sicht.</div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= MANAGEMENT ================= -->
+<section id="management">
+ <div class="wrap">
+  <div class="sec-no">10 — MANAGEMENT, CONTROLLING &amp; ETHIK <span class="tag t-ls3">LS 3</span></div>
+  <h2>Führen, steuern, Verantwortung übernehmen</h2>
+
+  <h3>Managementtechniken — „Management by …"</h3>
+  <div class="tbl-wrap"><table>
+    <tr><th>Technik</th><th>Prinzip</th></tr>
+    <tr><td>Management by Delegation (MbD)</td><td>Führung durch Aufgabendelegation — entlastet, motiviert.</td></tr>
+    <tr><td>Management by Objectives (MbO)</td><td>Führung durch <b>Zielvereinbarung</b>; Weg frei wählbar, oft Prämien.</td></tr>
+    <tr><td>Management by Exception (MbE)</td><td>Führung nach <b>Ausnahmeprinzip</b> — Eingriff nur bei Toleranz-Überschreitung.</td></tr>
+    <tr><td>Management by Decision Rules</td><td>Regeln ersetzen Führung (bürokratisch).</td></tr>
+    <tr><td>Management by Systems</td><td>Steuerung über dokumentierte Verfahren &amp; IT-Systeme.</td></tr>
+  </table></div>
+
+  <h3>Führungsstile</h3>
+  <p><b>autoritär/autokratisch</b> (Chef entscheidet allein) · <b>patriarchalisch</b> (streng, aber fürsorglich) · <b>charismatisch</b> · <b>Laissez-faire</b> (kaum Führung) · <b>bürokratisch</b> · <b>demokratisch/kooperativ</b> (Mitarbeiter beteiligt). Modern: <b>situative Führung</b> — Stil je nach Situation und Person.</p>
+
+  <div class="grid g2">
+    <div class="card"><h4>Controlling &amp; Rechnungswesen</h4>Controlling = Planung, Kontrolle, Steuerung mit Kennzahlen, zukunftsgerichtet. Rechnungswesen/Buchführung mündet im <b>Jahresabschluss</b>. Modelle: Lean Management, Total Quality Management (TQM).</div>
+    <div class="card"><h4>Nachhaltigkeit (Sustainability) <span class="tag t-ls3">Prüfung!</span></h4>
+      <ul class="clean">
+        <li>langfristiges Wohl von Mensch &amp; Natur</li>
+        <li>Lebensgrundlagen künftiger Generationen erhalten (Generationengerechtigkeit)</li>
+        <li>bei Entscheidungen langfristige Wirkung bedenken</li>
+        <li>Investitionen mit geringster Umweltbelastung bevorzugen</li>
+        <li>auf kurzfristigen Profit verzichten, wenn er anderen langfristig schadet</li>
+      </ul>
+      <p style="margin:.3em 0 0;font-size:14px;color:var(--muted)">Prüfungs-Pointe: „Nachhaltigkeit dient <em>ausschließlich</em> der wirtschaftlichen Sicherung" greift zu kurz — sie meint vor allem Bewahrung von Natur, Sozialem &amp; Zukunftschancen.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ================= BUSINESSPLAN ================= -->
+<section id="businessplan">
+ <div class="wrap">
+  <div class="sec-no">11 — ENTREPRENEURSHIP &amp; BUSINESSPLAN <span class="tag t-ls3">LS 3</span></div>
+  <h2>Der Businessplan — Textteil &amp; Zahlenwerk</h2>
+  <p class="lead">„Nutzen des Businessplans" wird in fast jeder Klausur gefragt. Er ist kein Marketing-Schau, sondern ein <b>systematisches Planungsinstrument</b>.</p>
+
+  <div class="grid g2">
+    <div class="card"><h4>Nutzen / Aspekte (Reflexion)</h4>
+      <ul class="clean">
+        <li>strukturiert die Geschäftsidee &amp; den Weg dorthin</li>
+        <li>klärt benötigte Sachmittel &amp; Kapital</li>
+        <li>klärt Personalbedarf → Kosten</li>
+        <li>Chancen/Risiken früh erkennen</li>
+        <li>Kernprozesse, Aufbau- &amp; Ablauforganisation klären</li>
+        <li>Marketing &amp; Wettbewerb untersuchen; Rechtsform bestimmen</li>
+        <li>Motivationsinstrument &amp; Grundlage für Kapitalgeber</li>
+        <li>verdeutlicht Absatz-, Umsatz-, Gewinn- &amp; Investitionserwartungen</li>
+      </ul></div>
+    <div class="card"><h4>Das „Zahlenwerk" (5 Elemente)</h4>
+      <ul class="clean">
+        <li><b>Personalbedarfsplan</b> (quantitativ &amp; qualitativ)</li>
+        <li><b>Kapitalbedarfsplan</b> (Gründungs- + Investitionskapital)</li>
+        <li><b>Finanzierungsplan</b> (Mittelherkunft)</li>
+        <li><b>Liquiditätsplan</b> (Ein-/Auszahlungen)</li>
+        <li><b>Rentabilitätsplanung / Gewinnvorschau</b> (wann decken Erlöse die Kosten?)</li>
+      </ul></div>
+  </div>
+  <div class="panel p-def"><b class="lbl">Ausgründung (Spin-off)</b> Teil einer Firma wird selbstständig. <b>+</b> Fokus aufs Kerngeschäft, eigene Ressourcen/Verantwortung, Innovationskraft, neue Märkte, Risikostreuung. <b>−</b> aufwendige Trennung, Schnittstellen, Ressourcen sauber aufteilen.</div>
+ </div>
+</section>
+
+<!-- ================= RECHEN-WERKSTATT ================= -->
+<section id="rechnen">
+ <div class="wrap">
+  <div class="sec-no">12 — RECHEN-WERKSTATT <span class="tag t-calc">RECHNEN</span></div>
+  <h2>Die 5 Klausur-Rechenarten — Schritt für Schritt</h2>
+  <p class="lead">Aufgabe 3 ist immer Rechnen. Jeder Typ hier mit Original-Beispiel aus den Musterklausuren. <b>Rechenweg &amp; Bezeichnungen mitschreiben</b> — das gibt die Punkte.</p>
+
+  <h3>① Kritische Menge / Kostenvergleich (mehrere Anbieter)</h3>
+  <p>Die <b>kritische Menge</b> (Grenzstückzahl) ist die Menge, bei der zwei Varianten gleich teuer sind. Darüber kippt die Vorteilhaftigkeit.</p>
+  <div class="calc">
+<span class="step">Formel:</span>  K<sub>f1</sub> + k<sub>v1</sub>·x  =  K<sub>f2</sub> + k<sub>v2</sub>·x
+        x<sub>krit</sub> = (K<sub>f2</sub> − K<sub>f1</sub>) / (k<sub>v1</sub> − k<sub>v2</sub>)
+<hr>
+<span class="step">Beispiel (Reparatur, Indus-Plus vs. Anbieter):</span>
+ Indus-Plus: Kf = 62 €,  kv = 80+60 = 140 €/h
+ Atmos:      Kf = 80+330 = 410 €,  kv = 110 €/h
+ Betta:      Kf = 1350 − 8·125 = 350 €,  kv = 125 €/h
+
+ vs. Atmos:  x = (410 − 62)/(140 − 110) = 348/30  <span class="res">= 11,6 h</span>
+ vs. Betta:  x = (350 − 62)/(140 − 125) = 288/15  <span class="res">= 19,2 h</span>
+<span class="step">⇒ Ab 11,6 h ist Atmos günstiger als die Eigenleistung.</span>
+  </div>
+  <div class="panel p-warn"><b class="lbl">⚠ Begriff genau: kritische Menge ≠ Break-even-Point</b>
+    <b>Kritische Menge</b> vergleicht nur <em>Kosten</em> zweier Varianten. <b>Break-even-Point</b> setzt <em>Kosten = Erlöse</em> (ab da Gewinn). Wer Kosten mit Kosten vergleicht und „Break-even" sagt, nutzt den Begriff falsch — beliebte Reflexionsfrage!</div>
+  <p style="font-size:14px;color:var(--muted)"><b>variable Kosten rückwärts bestimmen:</b> kv = (Gesamtkosten − Fixkosten) ÷ Stückzahl. Hat eine Anlage <em>beide</em> Werte (Kf und kv) niedriger, gibt es <b>keine</b> kritische Menge — sie ist immer günstiger.</p>
+
+  <h3>② Make or Buy (rechnerisch)</h3>
+  <div class="calc">
+ Eigenfertigung: Kf = 6450 €,  kv = 53 €/Stück
+ Fertigteil kaufen: Kf = 0 €,  kv = 67 €/Stück
+ x<sub>krit</sub> = (6450 − 0) / (67 − 53) = 6450/14  <span class="res">≈ 460,7 Stück</span>
+<span class="step">⇒ Bis ~461 Stück ist Zukauf günstiger, darüber Eigenfertigung.</span>
+  </div>
+
+  <h3>③ Finanzierung: Skonto ziehen vs. Kredit aufnehmen</h3>
+  <p>Lohnt es sich, einen kurzfristigen Kredit aufzunehmen, nur um den Skonto-Rabatt zu nutzen? Vergleiche <b>Skonto-Ersparnis</b> mit <b>Kreditzinsen</b>.</p>
+  <div class="calc">
+<span class="step">Zinsformel (Ratendarlehen):</span>  Z = K · p · t / (100 · 360)
+<hr>
+<span class="step">Beispiel (Anlage 230.000 €, 2,5 % Skonto, Kredit 9,5 %):</span>
+ 1) Skonto-Ersparnis:  230.000 · 2,5 %         = 5.750 €
+ 2) Überweisung (= Kreditsumme): 230.000 − 5.750 = 224.250 €
+ 3) Kreditlaufzeit:    28 − 8 Tage             = 20 Tage
+ 4) Zinsen:  224.250 · 9,5 % · 20/360 / 100... = <span class="res">1.183,54 €</span>
+ 5) Netto-Ersparnis:  5.750 − 1.183,54         = <span class="res">4.566,46 €</span>
+<span class="step">⇒ Skonto ziehen (Kredit aufnehmen) lohnt sich klar.</span>
+  </div>
+  <div class="panel p-tip"><b class="lbl">Variante mit Rabatt zuerst</b> Steht ein Rabatt (z. B. 10 %) auf dem Angebot, <b>erst Rabatt abziehen</b> → Zielverkaufspreis, dann darauf Skonto rechnen. (Reihenfolge: Liste → −Rabatt → −Skonto.)</div>
+
+  <h3>④ Zuschlagskalkulation (vom Material zum Angebotspreis)</h3>
+  <div class="calc">
+   Fertigungsmaterial
+ + Materialgemeinkosten (% v. Material)
+ = Materialkosten
+   Fertigungslöhne FST1  + FertigungsGK FST1 (%)
+   Fertigungslöhne FST2  + FertigungsGK FST2 (%)
+ + Sondereinzelkosten der Fertigung
+ <span class="step">= Herstellkosten</span>
+ + Verwaltungsgemeinkosten (% v. Herstellkosten)
+ + Vertriebsgemeinkosten   (% v. Herstellkosten)
+ <span class="step">= Selbstkosten</span>
+ + Gewinnaufschlag (%)
+ <span class="res">= Barverkaufspreis</span>
+ + Kundenskonto (% auf Zielverkaufspreis)
+ = Zielverkaufspreis
+ + Kundenrabatt (% auf Angebotspreis)
+ = Angebotspreis
+<hr>
+<span class="step">⚠ Ab Barverkaufspreis rückwärts rechnen (Skonto/Rabatt „im Hundert"):</span>
+ Skonto = Barverkaufspreis · Skontosatz / (100 − Skontosatz)
+ Rabatt = Zielverkaufspreis · Rabattsatz / (100 − Rabattsatz)
+<span class="step">Zuschlagssatz allgemein:</span> GK-Summe / Bezugsgröße · 100
+  </div>
+
+  <h3>⑤ ROI &amp; Amortisationsdauer</h3>
+  <div class="calc">
+<span class="step">Beispiel (3D-Drucker 12.000 €, Rückflüsse 5 J. = 8.850 €):</span>
+ ⌀ Gewinnrückfluss = 8.850 / 5            = 1.770 €
+ ROI = 1.770 / 12.000                     = <span class="res">14,8 %</span>
+ Amortisationsdauer = 12.000 / 1.770      = <span class="res">6,78 Jahre</span>
+<span class="step">Beurteilung:</span> 14,8 % &gt; Marktzins ⇒ Investition wirtschaftlich sinnvoll.
+  </div>
+
+  <h3>⑥ Personalbedarf (Bonus-Rechnung)</h3>
+  <div class="calc">
+ Bruttobedarf = Einheiten · Zeit je Einheit / Arbeitszeit · (1 + Ausfallzuschlag)
+<hr>
+ 1.200 Stück · 2,5 h / 170 h · 1,12 = 19,77  <span class="res">⇒ aufrunden: 20 Mitarbeitende</span>
+ Nettobedarf = Brutto − Bestand − Zugänge + Abgänge
+  </div>
+ </div>
+</section>
+
+<!-- ================= FORMELN ================= -->
+<section id="formeln">
+ <div class="wrap">
+  <div class="sec-no">13 — KURZREFERENZ <span class="tag t-calc">FORMELN</span></div>
+  <h2>Formelsammlung (nachgebaute Kurzreferenz)</h2>
+  <p class="lead">Diese Formeln stehen in der erlaubten Kurzreferenz „Mathematik II und Modul 8". Hier kompakt zum Wiederfinden.</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Thema</th><th>Formel</th></tr>
+    <tr><td>Kritische Menge</td><td>x<sub>krit</sub> = (K<sub>f2</sub> − K<sub>f1</sub>) / (k<sub>v1</sub> − k<sub>v2</sub>)</td></tr>
+    <tr><td>Ratendarlehen (Zinsen)</td><td>Z = K · p · t / (100 · 360)</td></tr>
+    <tr><td>Annuitätendarlehen (KWF)</td><td>KWF = qⁿ·(q−1) / (qⁿ−1),  q = 1 + i</td></tr>
+    <tr><td>Lineare Abschreibung</td><td>AfA = (Anschaffungskosten − Resterlös) / Nutzungsdauer</td></tr>
+    <tr><td>ROI</td><td>Gewinn / Gesamtkapital = (Gewinn/Umsatz) · (Umsatz/Gesamtkapital)</td></tr>
+    <tr><td>Amortisationsdauer</td><td>Kapitaleinsatz / ⌀ jährlicher Rückfluss</td></tr>
+    <tr><td>Eigenkapitalquote</td><td>Eigenkapital / Gesamtkapital · 100</td></tr>
+    <tr><td>Verschuldungskoeffizient</td><td>Fremdkapital / Eigenkapital</td></tr>
+    <tr><td>Liquidität II</td><td>(flüssige Mittel + Forderungen) / kurzfr. Fremdkapital · 100</td></tr>
+    <tr><td>Liquidität III</td><td>Umlaufvermögen / kurzfr. Fremdkapital · 100</td></tr>
+    <tr><td>Deckungsgrad I / II</td><td>EK / Anlagevermögen · 100  /  langfr. Kapital / Anlagevermögen · 100</td></tr>
+    <tr><td>EK-Rentabilität</td><td>Jahresgewinn / Eigenkapital · 100</td></tr>
+    <tr><td>Umsatzrentabilität</td><td>Jahresgewinn / Umsatzerlöse · 100</td></tr>
+    <tr><td>Laufender Kapitalbedarf</td><td>⌀ Ausgaben/Tag · Vorleistungsdauer (Tage)</td></tr>
+    <tr><td>Zuschlagssatz</td><td>Gemeinkosten / Bezugsgröße · 100</td></tr>
+    <tr><td>Skonto (im Hundert)</td><td>Barverkaufspreis · Skontosatz / (100 − Skontosatz)</td></tr>
+    <tr><td>Rabatt (im Hundert)</td><td>Zielverkaufspreis · Rabattsatz / (100 − Rabattsatz)</td></tr>
+    <tr><td>Maschinenstundensatz</td><td>jährl. Maschinenkosten / jährl. Maschinenlaufstunden</td></tr>
+    <tr><td>Kalk. Abschreibung</td><td>(Wiederbeschaffungskosten − Restwert) / Nutzungsdauer</td></tr>
+    <tr><td>Kalk. Zinsen</td><td>(Wiederbeschaffungskosten + Restwert) / 2 · Zinssatz/100</td></tr>
+    <tr><td>Fluktuationsrate</td><td>Kündigungen / Beschäftigte · 100</td></tr>
+    <tr><td>BCG: relativer Marktanteil</td><td>eigener Marktanteil / Marktanteil des größten Konkurrenten</td></tr>
+    <tr><td>BCG: Marktwachstum</td><td>(Umsatz aktuell − Umsatz Vorjahr) / Umsatz Vorjahr · 100</td></tr>
+  </table></div>
+ </div>
+</section>
+
+<!-- ================= CHECK ================= -->
+<section id="check">
+ <div class="wrap">
+  <div class="sec-no">14 — PRÜFUNGS-CHECK</div>
+  <h2>Lässt sich damit jede Musterklausur lösen?</h2>
+  <p class="lead">Abgleich aller drei Erwartungshorizonte (Indus-Plus, EcoDrive, WellWood). Jede Teilaufgabe → der Abschnitt, der sie abdeckt. Ergebnis: <b>vollständig abgedeckt.</b></p>
+
+  <div class="card">
+    <h3 style="color:var(--gold)">Musterklausur 1 — Indus-Service / Indus-Plus</h3>
+    <div class="checkrow"><div class="src">A 1.1</div><div class="q">2 Rechtsformen mit Vor-/Nachteil</div><div class="where">→ <a href="#rechtsformen">Rechtsformen</a></div></div>
+    <div class="checkrow"><div class="src">A 1.2</div><div class="q">4 Umweltfaktoren + Kategorie + Beispiel</div><div class="where">→ <a href="#analyse">Analyse / PESTEL</a></div></div>
+    <div class="checkrow"><div class="src">A 1.3</div><div class="q">Porter / SWOT / BCG erläutern + Grafik</div><div class="where">→ <a href="#analyse">Analyse</a> &amp; <a href="#strategien">Strategien</a></div></div>
+    <div class="checkrow"><div class="src">A 2.1</div><div class="q">Personalbedarf: 4 Fragen, lang/mittel/kurz, quant./qual.</div><div class="where">→ <a href="#organisation">Organisation</a></div></div>
+    <div class="checkrow"><div class="src">A 2.2</div><div class="q">3 Aufbauorganisationen + Merkmale</div><div class="where">→ <a href="#organisation">Organisation</a></div></div>
+    <div class="checkrow"><div class="src">A 2.3</div><div class="q">Make-or-Buy: 4 Kriterien + Begründung</div><div class="where">→ <a href="#supply">Supply</a></div></div>
+    <div class="checkrow"><div class="src">A 3.1</div><div class="q">Kritische Mengen berechnen (3 Anbieter)</div><div class="where">→ <a href="#rechnen">Rechen ①</a></div></div>
+    <div class="checkrow"><div class="src">A 3.2</div><div class="q">Kostenfunktionen grafisch + kritische Mengen</div><div class="where">→ <a href="#rechnen">Rechen ①</a></div></div>
+    <div class="checkrow"><div class="src">A 4.1</div><div class="q">„Marketing bringt nichts" – Stellung nehmen</div><div class="where">→ <a href="#marketing">Marketing</a></div></div>
+    <div class="checkrow"><div class="src">A 4.2</div><div class="q">Sustainability beurteilen + 2 Beispiele</div><div class="where">→ <a href="#management">Management/Nachhaltigkeit</a></div></div>
+    <div class="checkrow"><div class="src">A 4.3</div><div class="q">Nutzen des Businessplans (6 Aspekte)</div><div class="where">→ <a href="#businessplan">Businessplan</a></div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3 style="color:var(--gold)">Musterklausur 2 — EcoDrive Solutions</h3>
+    <div class="checkrow"><div class="src">A 1.1</div><div class="q">3 Umfeldfaktoren + 3 Marktanalyse-Fragen</div><div class="where">→ <a href="#analyse">Analyse</a> &amp; <a href="#marketing">Marketing</a></div></div>
+    <div class="checkrow"><div class="src">A 1.2</div><div class="q">Businessplan-Nutzen (6 Aspekte)</div><div class="where">→ <a href="#businessplan">Businessplan</a></div></div>
+    <div class="checkrow"><div class="src">A 1.3</div><div class="q">Kreislaufwirtschaft / Cradle-to-Cradle</div><div class="where">→ <a href="#fuehrung">Führung/Kreislauf</a></div></div>
+    <div class="checkrow"><div class="src">A 2.1</div><div class="q">Porter anwenden + Skizze</div><div class="where">→ <a href="#strategien">Strategien</a></div></div>
+    <div class="checkrow"><div class="src">A 2.2</div><div class="q">Nachhaltigkeitsmaßnahmen: 6 Vor-/Nachteile</div><div class="where">→ <a href="#management">Management</a> &amp; <a href="#supply">Supply</a></div></div>
+    <div class="checkrow"><div class="src">A 3.1</div><div class="q">Finanzierung: Skonto vs. Kredit</div><div class="where">→ <a href="#rechnen">Rechen ③</a></div></div>
+    <div class="checkrow"><div class="src">A 3.2</div><div class="q">Make-or-Buy: kritische Menge + Grafik</div><div class="where">→ <a href="#rechnen">Rechen ② / ①</a></div></div>
+    <div class="checkrow"><div class="src">A 4.1</div><div class="q">Break-even falsch verwendet? + var. Kosten</div><div class="where">→ <a href="#rechnen">Rechen ①</a></div></div>
+    <div class="checkrow"><div class="src">A 4.2</div><div class="q">Ausgründung diskutieren (Vor-/Nachteile)</div><div class="where">→ <a href="#businessplan">Businessplan</a></div></div>
+  </div>
+
+  <div class="card" style="margin-top:16px">
+    <h3 style="color:var(--gold)">Musterklausur 3 — WellWood</h3>
+    <div class="checkrow"><div class="src">A 1.1</div><div class="q">6 wirtschaftliche Einflussfaktoren (PESTEL)</div><div class="where">→ <a href="#analyse">Analyse</a></div></div>
+    <div class="checkrow"><div class="src">A 1.2</div><div class="q">Gesellschaften Personen/Kapital zuordnen</div><div class="where">→ <a href="#rechtsformen">Rechtsformen</a></div></div>
+    <div class="checkrow"><div class="src">A 1.3</div><div class="q">Organigramm zeichnen + Typ (Stablinie)</div><div class="where">→ <a href="#organisation">Organisation</a></div></div>
+    <div class="checkrow"><div class="src">A 2.1</div><div class="q">BCG-Matrix: 4 Produkte einordnen + Strategie</div><div class="where">→ <a href="#analyse">Analyse</a> &amp; <a href="#rechnen">Rechen (BCG-Formeln)</a></div></div>
+    <div class="checkrow"><div class="src">A 2.2</div><div class="q">ROI + Amortisationsdauer + Beurteilung</div><div class="where">→ <a href="#rechnen">Rechen ⑤</a></div></div>
+    <div class="checkrow"><div class="src">A 3.1</div><div class="q">Zuschlagssätze + Barverkaufspreis (BAB)</div><div class="where">→ <a href="#kosten">Kalkulation</a> &amp; <a href="#rechnen">Rechen ④</a></div></div>
+    <div class="checkrow"><div class="src">A 3.2</div><div class="q">Finanzierung: Rabatt + Skonto vs. Kredit</div><div class="where">→ <a href="#rechnen">Rechen ③</a></div></div>
+    <div class="checkrow"><div class="src">A 4.1</div><div class="q">Businessplan: 5 Elemente + Zahlenwerk</div><div class="where">→ <a href="#businessplan">Businessplan</a></div></div>
+    <div class="checkrow"><div class="src">A 4.2</div><div class="q">Nachhaltigkeit + 5 Ideen Supply-Management</div><div class="where">→ <a href="#management">Management</a> &amp; <a href="#supply">Supply</a></div></div>
+  </div>
+
+  <div class="panel p-tip" style="margin-top:18px"><b class="lbl">Ergebnis</b> Alle 30 Teilaufgaben der drei Musterklausuren sind durch die Abschnitte dieser Lernhilfe abgedeckt — inhaltlich (Aufgaben 1, 2, 4) wie rechnerisch (Aufgabe 3). Die Klausuren betonen: <b>deine</b> Prüfung kann andere Schwerpunkte haben — daher sind hier bewusst auch Themen drin, die in den Mustern noch nicht abgefragt wurden (z. B. GAP-Analyse, ABC-Analyse, Führungsstile, Produktlebenszyklus).</div>
+ </div>
+</section>
+
+<!-- ================= GLOSSAR ================= -->
+<section id="glossar">
+ <div class="wrap">
+  <div class="sec-no">15 — GLOSSAR</div>
+  <h2>Fachbegriffe von A–Z</h2>
+  <div class="def-grid">
+    <dt>Abschreibung (AfA)</dt><dd>planmäßige Verteilung der Anschaffungskosten über die Nutzungsdauer.</dd>
+    <dt>Agglomerationseffekt</dt><dd>Vorteil, wenn sich gleichartige Betriebe am selben Ort ansiedeln.</dd>
+    <dt>Amortisation</dt><dd>Zeitraum, bis das investierte Kapital zurückgeflossen ist (Pay-back).</dd>
+    <dt>Annuität</dt><dd>gleichbleibende Jahresrate aus Zins + Tilgung beim Annuitätendarlehen.</dd>
+    <dt>BAB</dt><dd>Betriebsabrechnungsbogen — verteilt Gemeinkosten auf Kostenstellen, liefert Zuschlagssätze.</dd>
+    <dt>Break-even-Point</dt><dd>Punkt, an dem Erlöse = Kosten (ab da Gewinn). Nicht mit kritischer Menge verwechseln.</dd>
+    <dt>Cashflow</dt><dd>Zahlungsmittelfluss; zeigt, wie viel Geld tatsächlich erwirtschaftet wurde.</dd>
+    <dt>Cradle to Cradle</dt><dd>„von der Wiege zur Wiege" — idealisierte, abfallfreie Kreislaufwirtschaft.</dd>
+    <dt>Deckungsbeitrag</dt><dd>Erlös − variable Kosten; deckt die Fixkosten.</dd>
+    <dt>Deckungsgrad</dt><dd>misst, ob Anlagevermögen langfristig finanziert ist (Goldene Bilanzregel).</dd>
+    <dt>Differenzierung</dt><dd>Porter-Strategie: einzigartiges, hochwertiges Produkt (Qualitätsführerschaft).</dd>
+    <dt>Fixkosten (Kf)</dt><dd>Kosten, die unabhängig von der Menge anfallen (Miete, Abschreibung).</dd>
+    <dt>Fluktuation</dt><dd>Personalwechsel durch Kündigungen; hohe Rate = Warnsignal.</dd>
+    <dt>Gemeinkosten</dt><dd>nicht direkt zurechenbare Kosten; per Zuschlag verteilt.</dd>
+    <dt>Goldene Bilanzregel</dt><dd>langfristiges Vermögen langfristig finanzieren.</dd>
+    <dt>Instanz</dt><dd>Stelle mit Weisungsbefugnis.</dd>
+    <dt>Kommanditist / Komplementär</dt><dd>KG: Kommanditist haftet nur mit Einlage (führt nicht); Komplementär haftet voll (führt).</dd>
+    <dt>Kontrahierungspolitik</dt><dd>Preis-, Rabatt- &amp; Konditionenpolitik (das „Price" im 4-P-Modell).</dd>
+    <dt>Kostenführerschaft</dt><dd>Porter-Strategie: günstigster Anbieter durch effiziente Produktion.</dd>
+    <dt>KPI</dt><dd>Key Performance Indicator — Leistungskennzahl.</dd>
+    <dt>Kritische Menge</dt><dd>Grenzstückzahl, bei der zwei Kostenvarianten gleich teuer sind.</dd>
+    <dt>Liquidität</dt><dd>Fähigkeit, fällige Zahlungen pünktlich leisten zu können.</dd>
+    <dt>Make or Buy</dt><dd>Entscheidung: selbst herstellen oder zukaufen.</dd>
+    <dt>Marketing-Mix</dt><dd>abgestimmter Einsatz der 4 P: Product, Price, Place, Promotion.</dd>
+    <dt>Mikro-/Makro-Umwelt</dt><dd>beeinflussbares vs. nicht beeinflussbares Umfeld.</dd>
+    <dt>Nachhaltigkeit</dt><dd>Bedürfnisse heute decken, ohne die künftiger Generationen einzuschränken.</dd>
+    <dt>PESTEL</dt><dd>Makro-Analyse: Political, Economic, Social, Technological, Environmental, Legal.</dd>
+    <dt>Portfolio (BCG)</dt><dd>Produkte nach Marktanteil × Marktwachstum: Star, Cash Cow, Question Mark, Poor Dog.</dd>
+    <dt>Rentabilität</dt><dd>Verhältnis von Gewinn zu eingesetztem Kapital/Umsatz.</dd>
+    <dt>ROI</dt><dd>Return on Investment — Verzinsung des eingesetzten Kapitals.</dd>
+    <dt>Skonto</dt><dd>Preisnachlass für schnelle Zahlung.</dd>
+    <dt>SMART</dt><dd>Zielformel: Spezifisch, Messbar, Attraktiv, Realistisch, Terminiert.</dd>
+    <dt>Stab(sstelle)</dt><dd>beratende Stelle ohne Weisungsbefugnis.</dd>
+    <dt>SWOT</dt><dd>Strengths, Weaknesses (intern), Opportunities, Threats (extern).</dd>
+    <dt>USP</dt><dd>Unique Selling Proposition — Alleinstellungsmerkmal.</dd>
+    <dt>Variable Kosten (kv)</dt><dd>Kosten je Stück; steigen mit der Menge.</dd>
+    <dt>Wertschöpfungskette</dt><dd>Folge aller Tätigkeiten, durch die ein Produkt entsteht (Porter).</dd>
+    <dt>Zielkonflikt</dt><dd>widersprüchliche Ziele; meist nur managbar, nicht lösbar.</dd>
+    <dt>Zuschlagskalkulation</dt><dd>Kalkulation vom Material über Herstell-/Selbstkosten zum Angebotspreis.</dd>
+  </div>
+ </div>
+</section>
+
+<!-- ================= SELBSTTEST ================= -->
+<section id="quiz">
+ <div class="wrap">
+  <div class="sec-no">16 — SELBSTTEST <span class="tag t-calc">ABFRAGE</span></div>
+  <h2>Abfrage: Prüf dein Wissen</h2>
+  <p class="lead">Lies die Frage, beantworte sie im Kopf, dann „Antwort zeigen". Markiere ehrlich <b>✓ Gewusst</b> oder <b>↻ Nochmal</b>. Dein Fortschritt bleibt im Browser gespeichert — auch nach dem Schließen.</p>
+  <div class="quiz-ctrl">
+    <div class="bar"><i id="qfill"></i></div>
+    <span class="cnt" id="qcnt">0 / 0 gewusst</span>
+    <button class="btn-ghost" id="qfilter">nur offene zeigen</button>
+    <button class="btn-ghost" id="qreset">zurücksetzen</button>
+  </div>
+  <div class="qcards" id="quizbox"></div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  Modul 8 – Prüfungsvorbereitung · zusammengestellt aus den Lernskripten 1–3 (Unternehmensführung 1–3) und den drei Erwartungshorizonten · DAA-Technikum. Lernhilfe, kein offizielles Prüfungsdokument. Viel Erfolg!
+ </div>
+</footer>
+
+<button class="totop" id="totop" title="nach oben">↑</button>
+
+<script>
+// ---- active nav via IntersectionObserver (no page scrolling!) ----
+const toc=document.getElementById('toc');
+const links=[...document.querySelectorAll('#toc a')];
+const map=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const a=map.get(e.target.id);
+      if(a){
+        a.classList.add('active');
+        // nur die NAV-Leiste horizontal mitführen – niemals die Seite scrollen
+        const want=a.offsetLeft - toc.clientWidth/2 + a.clientWidth/2;
+        toc.scrollTo({left:want,behavior:'smooth'});
+      }
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>obs.observe(s));
+
+// ---- back to top ----
+const tt=document.getElementById('totop');
+addEventListener('scroll',()=>{tt.classList.toggle('show',scrollY>500)});
+tt.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+// ---- term tooltips ----
+document.querySelectorAll('mark.term').forEach(m=>{m.title=m.dataset.d||''});
+
+// ================= SELBSTTEST / ABFRAGE =================
+const QUIZ=[
+ ["Rechtsformen","Nenne je einen Vor- und einen Nachteil der GmbH.","<b>+</b> nur 1 Person nötig, geringes Haftungsrisiko (nur Gesellschaftsvermögen). <b>–</b> Gesellschaftsvertrag notariell, Jahresabschluss im Handelsregister einsehbar, hoher Buchführungsaufwand."],
+ ["Rechtsformen","Wodurch unterscheiden sich Personen- und Kapitalgesellschaft (Haftung)?","<b>Personengesellschaft</b> (GbR, OHG, KG, stille): persönliche, oft unbeschränkte Haftung. <b>Kapitalgesellschaft</b> (GmbH, UG, AG, KGaA): Haftung beschränkt auf das Gesellschaftsvermögen."],
+ ["Rechtsformen","KG: Unterschied zwischen Komplementär und Kommanditist?","<b>Komplementär</b> haftet unbeschränkt und führt das Geschäft. <b>Kommanditist</b> haftet nur mit seiner Einlage und führt nicht."],
+ ["Analyse","Wofür stehen die 6 Buchstaben von PESTEL?","<b>P</b>olitical, <b>E</b>conomic, <b>S</b>ocial, <b>T</b>echnological, <b>E</b>nvironmental (ökologisch), <b>L</b>egal (rechtlich)."],
+ ["Analyse","Mikro- vs. Makro-Umwelt – Unterschied + Beispiele?","<b>Mikro</b> = beeinflussbar: Kunden, Lieferanten, Wettbewerber, Kapitalgeber. <b>Makro</b> = nicht beeinflussbar (PESTEL-Faktoren)."],
+ ["Analyse","SWOT: Was ist intern, was extern?","<b>Intern:</b> Stärken (S) &amp; Schwächen (W). <b>Extern:</b> Chancen (O) &amp; Risiken (T)."],
+ ["Analyse","BCG-Matrix: Nenne die 4 Felder mit je einer Strategie.","<b>Question Mark</b> (Offensive od. Rückzug), <b>Star</b> (halten/investieren), <b>Cash Cow</b> (abschöpfen, keine Investition), <b>Poor Dog</b> (desinvestieren/einsparen)."],
+ ["Strategie","Porter: die 3 Wettbewerbsstrategien?","<b>Differenzierung</b> (Qualitätsführerschaft), <b>Kostenführerschaft</b> (niedrigster Preis), <b>Nische</b> (Spezialisierung auf ein Segment)."],
+ ["Strategie","Was unterscheidet operative von strategischer Lücke (GAP-Analyse)?","<b>Operative Lücke</b>: durch kurzfristige Maßnahmen (Marketing, Einkauf) schließbar. <b>Strategische Lücke</b>: nur durch neue Strategien (Produkte, Märkte, Technologien)."],
+ ["Organisation","Aufbau- vs. Ablauforganisation?","<b>Aufbau</b> = Gerüst aus Stellen/Hierarchie (WAS/WER). <b>Ablauf</b> = die Prozesse darin (WIE)."],
+ ["Organisation","Was ist eine Stabsstelle?","Beratende Stelle <b>ohne Weisungsbefugnis</b>, die einer Instanz zuarbeitet (z. B. Controlling, Qualitätsmanagement, Assistenz)."],
+ ["Organisation","Woran erkennst du im Organigramm eine Stablinienorganisation?","An einer seitlich angedockten, beratenden Stelle ohne eigene untergeordnete Instanzen (z. B. QM an der Geschäftsleitung)."],
+ ["Organisation","Einlinien- vs. Mehrlinienorganisation?","<b>Einlinie</b>: jeder MA hat genau einen Vorgesetzten. <b>Mehrlinie</b> (Funktionsmeister/Taylor): mehrere Fach-Vorgesetzte pro MA."],
+ ["Organisation","Matrixorganisation – charakteristisches Merkmal?","Zwei einander überlappende Leitungsebenen – eine nach dem Verrichtungs-, eine nach dem Objektprinzip."],
+ ["Personal","Die 5 W-Fragen der Personalbedarfsplanung?","<b>Wer</b>, <b>Wie viele</b>, <b>Was</b>, <b>Wo</b>, <b>Wann</b>."],
+ ["Personal","Lang-, mittel-, kurzfristige Personalplanung – Zeiträume?","<b>Lang</b> (&gt;1 J.): Unternehmensentwicklung/Technologie. <b>Mittel</b> (~1 J.): Produktions-/Absatzmengen, Kündigungen. <b>Kurz</b> (Tage/Wochen): unerwartete Ausfälle."],
+ ["Personal","Quantitative vs. qualitative Personalbedarfsplanung?","<b>Quantitativ</b> = rein mengenmäßig (wie viele?). <b>Qualitativ</b> = Passung von Anforderungs- und Fähigkeitsprofil."],
+ ["Marketing","Der Marketing-Mix: die 4 P?","<b>Product</b> (Produktpolitik), <b>Price</b> (Kontrahierungspolitik), <b>Place</b> (Distribution), <b>Promotion</b> (Kommunikation)."],
+ ["Marketing","Stimmt die Aussage „Marketing ist nur Werbung und bringt nichts“?","Nein. Werbung ist nur die Kommunikationspolitik. Marketing umfasst auch Produkt-, Preis- und Distributionspolitik sowie die Strategie – Investitionen dort sind zwingend."],
+ ["Rechnen","Kritische Menge: Formel und Aussage?","x<sub>krit</sub> = (K<sub>f2</sub> − K<sub>f1</sub>) / (k<sub>v1</sub> − k<sub>v2</sub>). Die Menge, bei der beide Varianten gleich teuer sind; darüber kippt die Vorteilhaftigkeit."],
+ ["Rechnen","Worin unterscheiden sich kritische Menge und Break-even-Point?","<b>Kritische Menge</b> vergleicht Kosten mit Kosten. <b>Break-even-Point</b> setzt Kosten = Erlöse (ab da der erste Gewinn)."],
+ ["Rechnen","Wie bestimmst du die variablen Stückkosten aus den Gesamtkosten?","k<sub>v</sub> = (Gesamtkosten − Fixkosten) / Stückzahl."],
+ ["Rechnen","Skonto ziehen vs. Kredit aufnehmen – wann lohnt sich der Kredit?","Wenn die Skonto-Ersparnis größer ist als die Kreditzinsen. Zinsen: Z = K · p · t / (100 · 360)."],
+ ["Rechnen","Angebot mit Rabatt UND Skonto – in welcher Reihenfolge rechnen?","Zuerst <b>Rabatt</b> abziehen → Zielverkaufspreis, dann <b>Skonto</b> darauf berechnen."],
+ ["Rechnen","Zuschlagskalkulation: Stationen von Material bis Angebotspreis?","Materialkosten → +Fertigungskosten → <b>Herstellkosten</b> → +Verw.-/Vertriebs-GK → <b>Selbstkosten</b> → +Gewinn → <b>Barverkaufspreis</b> → +Skonto → Zielverkaufspreis → +Rabatt → Angebotspreis."],
+ ["Rechnen","ROI: Formel und Faustregel?","ROI = Gewinn / Gesamtkapital. Faustregel: sollte um die 10 % liegen."],
+ ["Rechnen","Wie berechnest du die Amortisationsdauer?","Kapitaleinsatz / ⌀ jährlicher Rückfluss (Jahre)."],
+ ["Kalkulation","Was liefert der BAB (Betriebsabrechnungsbogen)?","Er verteilt die Gemeinkosten auf die Kostenstellen und liefert die Gemeinkosten-Zuschlagssätze für die Kalkulation."],
+ ["Kalkulation","Einzel- vs. Gemeinkosten?","<b>Einzelkosten</b> direkt zurechenbar (Material, Fertigungslohn). <b>Gemeinkosten</b> nicht direkt zurechenbar (per Zuschlag verteilt)."],
+ ["Supply","Make-or-Buy: nenne 4 nicht-ökonomische Kriterien.","Qualität, Termintreue/Versorgungssicherheit, Service &amp; Anpassbarkeit, Know-how-Erhalt, Reputation."],
+ ["Supply","ABC-Analyse – Prinzip?","Material nach Wertanteil ordnen: <b>A</b> wenige Positionen / hoher Wert (genau steuern), <b>C</b> viele / geringer Wert (vereinfacht beschaffen)."],
+ ["Supply","Nachhaltiges Supply-Management – 3 Ideen?","Ökologisch wenig belastende Materialien, kurze Transportwege, wiederverwendbare Behälter, Lieferanten auf Nachhaltigkeit verpflichten."],
+ ["Finanzen","Goldene Bilanzregel?","Langfristiges Vermögen muss langfristig finanziert werden (gemessen über die Deckungsgrade)."],
+ ["Finanzen","Liquidität II und III – Mindestwerte?","Liquidität II ≥ 100 %, Liquidität III ≥ 200 %."],
+ ["Businessplan","Nenne 4 Aspekte des Nutzens eines Businessplans.","Strukturiert Idee &amp; Weg; klärt Kapital- und Personalbedarf; deckt Chancen/Risiken früh auf; Motivations- und Kapitalbeschaffungsinstrument."],
+ ["Businessplan","Das „Zahlenwerk“ des Businessplans – 5 Pläne?","Personalbedarfs-, Kapitalbedarfs-, Finanzierungs-, Liquiditäts- und Rentabilitätsplan (Gewinnvorschau)."],
+ ["Businessplan","Ausgründung (Spin-off) – nenne 2 Vorteile.","Fokus aufs Kerngeschäft, eigene Ressourcen/mehr Innovation, neue Märkte erschließen, Risiko streuen."],
+ ["Nachhaltigkeit","Was bedeutet Nachhaltigkeit (Sustainability) im Kern?","Langfristiges Wohl von Mensch &amp; Natur, Lebensgrundlagen künftiger Generationen erhalten, bei Investitionen die geringste Umweltbelastung wählen."],
+ ["Nachhaltigkeit","Kreislaufwirtschaft / Cradle to Cradle – Idee &amp; Kritik?","Vorbild biologischer Kreislauf, kein Abfall, Wiederverwendung hat Priorität. Kritik: hohe Kosten, nicht auf alle Produkte anwendbar."],
+ ["Management","Management by Objectives vs. by Exception?","<b>MbO</b>: Führung durch Zielvereinbarung (Weg frei wählbar). <b>MbE</b>: Eingriff nur bei Abweichung/Ausnahme (Ausnahmeprinzip)."],
+ ["Ziele","Wofür steht SMART bei Zielen?","<b>S</b>pezifisch, <b>M</b>essbar, <b>A</b>ttraktiv, <b>R</b>ealistisch, <b>T</b>erminiert."]
+];
+
+const KEY='m8quiz_v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'{}');
+let onlyOpen=false;
+const box=document.getElementById('quizbox');
+
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function render(){
+  box.innerHTML='';
+  QUIZ.forEach((item,i)=>{
+    const st=state[i];
+    if(onlyOpen && st==='ok') return;
+    const card=document.createElement('div');
+    card.className='qcard'+(st==='ok'?' ok':st==='again'?' again':'');
+    card.innerHTML=
+      '<div class="qh"><p class="qq">'+(i+1)+'. '+item[1]+'</p>'+
+      '<span class="tag t-calc">'+item[0]+'</span></div>'+
+      '<div class="ans">'+item[2]+'</div>'+
+      '<div class="qbtns">'+
+        '<button class="reveal">Antwort zeigen</button>'+
+        '<button class="good">✓ Gewusst</button>'+
+        '<button class="bad">↻ Nochmal</button>'+
+      '</div>';
+    card.querySelector('.reveal').onclick=()=>card.classList.toggle('show');
+    card.querySelector('.good').onclick=()=>{state[i]='ok';save();update();render2(card,'ok');};
+    card.querySelector('.bad').onclick=()=>{state[i]='again';save();update();render2(card,'again');};
+    box.appendChild(card);
+  });
+  if(!box.children.length){box.innerHTML='<div class="card">🎉 Alles als „Gewusst" markiert! Mit „zurücksetzen" neu starten.</div>';}
+  update();
+}
+function render2(card,cls){card.classList.remove('ok','again');card.classList.add(cls);if(onlyOpen&&cls==='ok')render();}
+function update(){
+  const total=QUIZ.length;
+  const ok=Object.values(state).filter(v=>v==='ok').length;
+  document.getElementById('qcnt').textContent=ok+' / '+total+' gewusst';
+  document.getElementById('qfill').style.width=(ok/total*100)+'%';
+}
+document.getElementById('qreset').onclick=()=>{if(confirm('Fortschritt wirklich zurücksetzen?')){state={};save();render();}};
+document.getElementById('qfilter').onclick=(e)=>{onlyOpen=!onlyOpen;e.target.textContent=onlyOpen?'alle zeigen':'nur offene zeigen';render();};
+render();
+</script>
+</body>
+</html>
